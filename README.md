@@ -1,16 +1,28 @@
 # Caldor Fire Ecosystem Response
 
-Code used to generate the main and supplemental figures and analyses for the
-Lake Tahoe Caldor Fire study.
+Reproducible code for the main figures and supporting analyses in the Lake
+Tahoe Caldor Fire study. Run all scripts from the repository root.
 
-Run from the repository root:
+## Main figures
+
+The five public entrypoints are in `scripts/main_figures/`:
 
 ```r
-source("scripts/main_analysis/run_all.R")
-source("scripts/main_analysis/supplemental_figures.R")
-source("scripts/build_supplemental_final.R")
+source("scripts/main_figures/figure_1.R")
+source("scripts/main_figures/figure_2.R")
+source("scripts/main_figures/figure_3.R")
+source("scripts/main_figures/figure_4.R")
+source("scripts/main_figures/figure_5.R")
 ```
 
-Figure 1 is generated separately with
-`source("scripts/caldor_forcing_v2.R")`. Project data and generated figures are
-not included in this repository.
+## Supporting information
+
+Five thematic entrypoints are in `scripts/supporting_information/`. Script
+`01_data_preparation.R` rebuilds local processed inputs; network downloads are
+enabled with `CALDOR_REFRESH_NETWORK_DATA=1`. Script
+`05_build_supporting_information.R` runs the supporting analyses and assembles
+the final figure and table set.
+
+Shared code is organized under `R/shared/`, implementation modules under
+`R/internal/`, and Lake-Tools Python code under `python/lake_tools/`. Project
+data and generated figures are not included in this repository.
