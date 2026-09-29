@@ -118,6 +118,7 @@ taxon_all_cols[intersect(names(taxon_all_cols), c("Leptolyngbya sp."))] <- "#009
 taxon_all_cols[intersect(names(taxon_all_cols), c("Cryptomonas sp."))] <- "#9467BD"
 taxon_all_cols[intersect(names(taxon_all_cols), c("Cyclotella sp."))] <- "#0072B2"
 taxon_all_cols[intersect(names(taxon_all_cols), c("Synedra acus var. radians"))] <- "#D55E00"
+taxon_all_cols[intersect(names(taxon_all_cols), c("Ankistrodesmus spiralis"))] <- "#C05A9D"
 
 top_taxa <- bind_rows(
   clean_ltp %>% select(taxon, abundance),
@@ -252,6 +253,7 @@ taxon_cols_mltp <- c(
   "Other" = "#BBBBBB"
 )
 taxon_cols_mltp[intersect(names(taxon_cols_mltp), "Leptolyngbya sp.")] <- "#009E73"
+taxon_cols_mltp[intersect(names(taxon_cols_mltp), "Ankistrodesmus spiralis")] <- "#C05A9D"
 FIG4_WIDTH_CM  <- 12.70
 FIG4_HEIGHT_CM <- 15.24
 FIG4_TS_START  <- as.Date("2019-01-01")
@@ -554,7 +556,10 @@ make_chl_panel <- function(mon_num, show_legend = FALSE,
     )
   }
   p <- p +
-    scale_x_reverse(breaks = c(0, 5, 10, 20, 30, 40, 50, 60, 75, 90, 105)) +
+    scale_x_reverse(
+      breaks = seq(0, 100, by = 10),
+      labels = function(depth_m) if_else(depth_m %% 20 == 0, as.character(depth_m), "")
+    ) +
     scale_y_continuous(limits = c(0, NA), breaks = scales::breaks_pretty(n = 2),
                        guide = guide_axis(check.overlap = TRUE),
                        expand = expansion(mult = c(0, 0.22))) +
