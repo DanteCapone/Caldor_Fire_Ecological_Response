@@ -19,9 +19,10 @@ source("scripts/main_figures/figure_5.R")
 
 Five thematic entrypoints are in `scripts/supporting_information/`. Script
 `01_data_preparation.R` rebuilds local processed inputs; network downloads are
-enabled with `CALDOR_REFRESH_NETWORK_DATA=1`. Script
-`05_build_supporting_information.R` runs the supporting analyses and assembles
-the final figure and table set.
+enabled with `CALDOR_REFRESH_NETWORK_DATA=1`. Scripts 02-04 run the physical,
+nutrient, and biological supporting analyses, respectively. After those
+analyses, `05_build_supporting_information.R` assembles the final figure and
+table set without recalculating them.
 
 Shared code is organized under `R/shared/`, implementation modules under
 `R/internal/`, and Lake-Tools Python code under `python/lake_tools/`. Project
