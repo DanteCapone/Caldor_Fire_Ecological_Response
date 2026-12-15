@@ -1,34 +1,11 @@
-# Data and writing are stored separately and are not tracked in Git
-data/
-writing/
-
-# Generated analysis products
-figures/
-figures_v2/
-models/
-_output/
-
-# Office and presentation files
-*.xlsx
-*.xls
-*.docx
-*.doc
-*.pptx
-*.ppt
-*.pdf
-
-# R artifacts
+/data/
+/figures/
+/figures_v2/
 .Rhistory
 .RData
 .Rproj.user/
-*.Rproj
-
-# OS artifacts
+.Renviron
+.Ruserdata
+Rplots.pdf
 .DS_Store
 Thumbs.db
-
-# Local workspace files
-CascadeProjects/
-scripts/_audit_tmp*.R
-project_state/*.md
-windsurf_session_log.md
