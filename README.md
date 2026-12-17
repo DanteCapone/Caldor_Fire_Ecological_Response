@@ -27,3 +27,13 @@ table set without recalculating them.
 Shared code is organized under `R/shared/`, implementation modules under
 `R/internal/`, and Lake-Tools Python code under `python/lake_tools/`. Project
 data and generated figures are not included in this repository.
+
+## Lake-Tools software citation
+
+Valbuena, S. A. *Lake-Tools* [Python software], commit
+[`f9cb02b`](https://github.com/savalbuena/Lake-Tools/tree/f9cb02b516275b7f9ac2dc0687485c66d6fc56fc).
+The MLTP analysis adapts the upstream Schmidt stability, Lake Number and
+water-side shear velocity functions. The upstream shear velocity routine
+credits Jordan S. Read for the original implementation. See the local
+[attribution notice](python/lake_tools/lake_tools_lake_params/NOTICE.md) and
+[MIT license](python/lake_tools/lake_tools_lake_params/LICENSE).
