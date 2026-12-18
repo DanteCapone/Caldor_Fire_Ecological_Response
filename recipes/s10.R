@@ -7,20 +7,11 @@ suppressPackageStartupMessages({
 
 source("R/shared/aesthetics.R")
 
-project_root <- normalizePath(".", winslash = "/")
-input_file <- file.path(
-  project_root, "figures", "figure_5_nmds_braycurtis", "archived",
-  "revised_analysis", "figure_5_ltp_abundance_simper.csv"
-)
-# Stage beside the authoritative SIMPER export. This existing analysis-output
-# directory is also preserved with the former Figure 5 products.
-output_dir <- file.path(
-  project_root, "figures", "figure_5_nmds_braycurtis", "archived", "revised_analysis"
-)
+output_dir <- file.path("figures", "supplemental_final", "numbered")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 source("R/shared/abundance_simper.R")
-write_csv(simper, input_file)
+write_csv(simper, file.path(output_dir, "fig_s10_all_taxa.csv"))
 
 required_columns <- c(
   "depth_bin", "taxon", "taxon_label", "contribution_pct", "higher_in",
@@ -103,7 +94,7 @@ make_panel <- function(depth_name, show_x = TRUE) {
     )
 }
 
-figure_s6 <- make_panel("Surface", show_x = FALSE) /
+figure_s10 <- make_panel("Surface", show_x = FALSE) /
   make_panel("Deep", show_x = TRUE) +
   plot_layout(guides = "collect", heights = c(1, 1)) +
   plot_annotation(tag_levels = "a") &
@@ -113,10 +104,9 @@ figure_s6 <- make_panel("Surface", show_x = FALSE) /
     plot.tag.position = c(0.005, 0.995)
   )
 
-data_output <- file.path(output_dir, "figure_S6_simper_taxon_contributions_data.csv")
-png_output <- file.path(output_dir, "figure_S6_simper_taxon_contributions.png")
-pdf_output <- file.path(output_dir, "figure_S6_simper_taxon_contributions.pdf")
-caption_output <- file.path(output_dir, "figure_S6_simper_taxon_contributions_caption.txt")
+data_output <- file.path(output_dir, "fig_s10_data.csv")
+png_output <- file.path(output_dir, "fig_s10.png")
+caption_output <- file.path(output_dir, "fig_s10_caption.txt")
 
 write_csv(
   plot_data %>%
@@ -125,7 +115,7 @@ write_csv(
 )
 
 caption <- paste0(
-  "Figure S6. Taxon contributions to pre- versus post-fire phytoplankton community ",
+  "Figure S10. Taxon contributions to pre- versus post-fire phytoplankton community ",
   "dissimilarity in (a) the upper water column (0\u201340 m) and (b) the lower water ",
   "column (60\u2013105 m). SIMPER was applied to Bray\u2013Curtis dissimilarities after ",
   "Hellinger transformation of abundance. Post-fire observations were compared with ",
@@ -140,8 +130,8 @@ writeLines(caption, caption_output, useBytes = TRUE)
 ragg::agg_png(
   png_output, width = LO_WIDTH_MAX, height = 13.4, units = "cm", res = LO_DPI_LINE
 )
-print(figure_s6)
+print(figure_s10)
 invisible(dev.off())
 
 
-message("Saved Figure S6 source products to: ", output_dir)
+message("Saved Figure S10 source products to: ", output_dir)

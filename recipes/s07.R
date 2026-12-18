@@ -1,4 +1,4 @@
-# Revised manuscript figures S7 and S9. Run from the project root.
+# Figure S7. Monthly Leptolyngbya biovolume profiles at LTP.
 suppressPackageStartupMessages({
   library(tidyverse)
   library(lubridate)

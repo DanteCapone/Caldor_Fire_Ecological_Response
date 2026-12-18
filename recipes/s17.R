@@ -355,7 +355,6 @@ if (!figure_only) {
 }
 
 png_file <- file.path(OUT_DIR, "supplemental_2020_nutrients_historical_comparison.png")
-pdf_file <- file.path(OUT_DIR, "supplemental_2020_nutrients_historical_comparison.pdf")
 S2020_WIDTH_CM <- 7.62
 S2020_HEIGHT_CM <- S2020_WIDTH_CM * 14.5 / LO_WIDTH_DOUBLE
 ggsave(
@@ -364,4 +363,4 @@ ggsave(
   device = ragg::agg_png, bg = "white"
 )
 
-message("Saved 2020 nutrient comparison: ", png_file, " and ", pdf_file)
+message("Saved 2020 nutrient comparison: ", png_file)

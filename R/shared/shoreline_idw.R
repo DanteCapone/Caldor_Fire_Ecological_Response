@@ -11,10 +11,6 @@ SITE_PATH <- file.path(
 LAKE_PATH <- file.path(
   "data", "processed", "lake_tahoe_nhd_waterbody.geojson"
 )
-SCORDO_WORKBOOK_PATH <- file.path(
-  "data", "Figure 3", "Figure 3", "Close_Far_Composition_Analysis",
-  "ChemicalAshComposition_Close_Far_analysis.xlsx"
-)
 MLD_PATH <- file.path(
   "data", "processed", "ctd",
   "mltp_mixed_layer_depth_density_2005_2025.csv"
@@ -23,27 +19,6 @@ OUT_PATH <- file.path(
   "data", "processed",
   "ash_deposition_idw_equivalent_2021_08_26_09_10.csv"
 )
-SENSITIVITY_PATH <- file.path(
-  "data", "processed",
-  "ash_deposition_idw_sensitivity_2021_08_26_09_10.csv"
-)
-CV_PATH <- file.path(
-  "data", "processed",
-  "ash_deposition_idw_leave_one_out_cv_2021_08_26_09_10.csv"
-)
-METHOD_PATH <- file.path(
-  "data", "processed", "ash_deposition_idw_method.txt"
-)
-FIGURE_DIR <- file.path(
-  "figures", "supplemental", "ash_deposition_idw_spatial"
-)
-FIGURE_PDF_PATH <- file.path(
-  FIGURE_DIR, "unnumbered_ash_deposition_idw_spatial.pdf"
-)
-FIGURE_CAPTION_PATH <- file.path(
-  FIGURE_DIR, "unnumbered_ash_deposition_idw_spatial_caption.txt"
-)
-
 COLLECTION_START <- as.Date("2021-08-26")
 COLLECTION_END <- as.Date("2021-09-10")
 COLLECTION_DAYS <- 16
@@ -102,7 +77,6 @@ if (!file.exists(LAKE_PATH)) {
 if (!file.exists(MLD_PATH)) {
   stop("Missing canonical MLTP mixed-layer-depth product: ", MLD_PATH)
 }
-dir.create(FIGURE_DIR, recursive = TRUE, showWarnings = FALSE)
 
 mld_source <- read_csv(MLD_PATH, show_col_types = FALSE) |>
   mutate(date = as.Date(date)) |>

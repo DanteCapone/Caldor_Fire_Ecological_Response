@@ -14,7 +14,7 @@ s06,recipes/fig04.R,figures/figure_4_phytoplankton/figure_4_abundance_final.png,
 s07,recipes/s07.R,figures/supplemental_final/numbered/fig_s7.png,R/internal/supporting/phytoplankton/manuscript_biovolume.R,April–March Leptolyngbya biovolume profiles
 s08,recipes/s08.R,figures/supplemental_final/Figure_Sx_projected_leptolyngbya_accumulation.png,analysis/leptolyngbya_simple/06_maximum_rate_projection.R,Leptolyngbya accumulation rates and projection
 s09,recipes/s09.R,figures/supplemental_final/numbered/fig_s9.png,R/internal/supporting/phytoplankton/manuscript_biovolume.R,Community departure and Leptolyngbya biovolume
-s10,recipes/s10.R,figures/figure_5_nmds_braycurtis/archived/revised_analysis/figure_S6_simper_taxon_contributions.png,R/internal/supporting/community/simper_supplement.R,SIMPER taxon contributions
+s10,recipes/s10.R,figures/supplemental_final/numbered/fig_s10.png,R/internal/supporting/community/simper_supplement.R,SIMPER taxon contributions
 s11,recipes/s11.R,figures/supplemental_final/Figure_Sx_wildfire_responders.png,scripts/supporting_information/07_wildfire_responders.R,Upper and lower water-column phytoplankton responders
 s12,recipes/s12.R,figures/supplemental_final/Figure_Sx_nitrogen_time_series.png,analysis/leptolyngbya_nitrogen_budget_2021/run_single_column_n_budget.R,Atmospheric deposition and lake-water nitrogen inventories
 s13,recipes/s13.R,figures/supplemental_final/numbered/fig_s13.png,R/internal/supporting/physical/numbered_stability_profiles.R,Stability and mixed-layer depth and temperature profiles
