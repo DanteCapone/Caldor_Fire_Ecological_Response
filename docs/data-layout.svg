@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Caldor Fire data and figure scripts</title>
+  <desc id="desc">Lake monitoring, smoke and maps, tributary records, and ash collections and experiments feed the Dryad archive. The figure, supplement and table scripts read those data and write to output.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 9 5 0 10Z" fill="#253842"/></marker>
+  </defs>
+  <rect width="760" height="300" rx="10" fill="#fffdf7"/>
+  <g fill="none" stroke="#566770" stroke-width="2">
+    <path d="M262 69H286V222M262 120H286M262 171H286M262 222H286M286 146H310" />
+    <path d="M447 146H489" marker-end="url(#arrow)"/>
+    <path d="M607 210V237" marker-end="url(#arrow)"/>
+    <path d="M286 146H310" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172d36">
+    <g font-size="16" font-weight="bold"><text x="22" y="29">Data sources</text><text x="321" y="29">Data archive</text><text x="501" y="29">Analysis scripts</text></g>
+    <g>
+      <rect x="22" y="48" width="240" height="42" rx="5" fill="#b2e6ff"/><path d="M27 49V89" stroke="#007dc2" stroke-width="8"/>
+      <rect x="22" y="99" width="240" height="42" rx="5" fill="#ffd19e"/><path d="M27 100V140" stroke="#f06016" stroke-width="8"/>
+      <rect x="22" y="150" width="240" height="42" rx="5" fill="#adf1c1"/><path d="M27 151V191" stroke="#12884d" stroke-width="8"/>
+      <rect x="22" y="201" width="240" height="42" rx="5" fill="#f4bde5"/><path d="M27 202V242" stroke="#bc2888" stroke-width="8"/>
+    </g>
+    <g font-size="15" font-weight="bold">
+      <text x="39" y="66">Lake monitoring</text><text x="39" y="117">Smoke, imagery and maps</text>
+      <text x="39" y="168">Tributary monitoring</text><text x="39" y="219">Deposition and experiments</text>
+    </g>
+    <g font-size="12.5">
+      <text x="39" y="82">Plankton, chemistry, optics, profiles</text><text x="39" y="133">PM2.5, smoke days, fire perimeter</text>
+      <text x="39" y="184">USGS discharge and nutrients</text><text x="39" y="235">Collectors, ash chemistry, productivity</text>
+    </g>
+    <rect x="315" y="115" width="134" height="61" rx="6" fill="#253842"/>
+    <text x="382" y="141" text-anchor="middle" font-size="19" font-weight="bold" fill="white">Dryad</text>
+    <text x="382" y="161" text-anchor="middle" font-family="monospace" font-size="13" fill="#fffdf7">datasets/</text>
+    <rect x="496" y="80" width="223" height="129" rx="6" fill="#fff" stroke="#253842" stroke-width="1.6"/>
+    <text x="514" y="107" font-family="monospace" font-size="17" font-weight="bold">scripts/</text>
+    <g font-family="monospace" font-size="15">
+      <text x="530" y="136">figures/01…06</text><text x="530" y="163">supplement/</text><text x="530" y="190">tables/</text>
+    </g>
+    <rect x="529" y="244" width="157" height="37" rx="5" fill="#ffdc45"/>
+    <text x="607" y="268" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold">output/</text>
+  </g>
+</svg>

@@ -1,40 +1,67 @@
 # Lake Tahoe response to the 2021 Caldor Fire
 
-This repository rebuilds manuscript Figures 1–6, supplemental Figures S1–S18 and four supplemental table analyses from the accompanying Dryad data package. **Figure 1** is the study-site map, air-quality time series and satellite scene. **Figure 2** is Caldor forcing.
+R and Python scripts for six main figures, 18 supplemental figures and four supplemental tables.
 
-## Reproduce the figures and tables
+**Code and data contact:** Dante A. Capone, UC Davis Tahoe Environmental Research Center. [Email](mailto:dalcapone@ucdavis.edu) · [ORCID](https://orcid.org/0009-0005-1232-359X)
 
-1. Download this code and the matching Caldor data archive. Extract the data so that `dryad/files.csv` and `dryad/datasets/` sit alongside `reproduce.py`. You can keep the extracted data elsewhere and pass `--data PATH`.
-2. Install R 4.5.1 and Python 3.10. Put `Rscript` on your PATH, or pass its location with `--rscript`. From the code directory, install Python dependencies with `python -m pip install -r requirements.txt` and R dependencies with `Rscript install.R`. The R installer uses the version manifest and a project-local library. On Linux, building sf and the graphics packages from source requires GDAL, GEOS, PROJ, udunits2 and the system font/rendering development libraries. Figures request Times New Roman. The graphics device uses an available substitute if that font is absent.
-3. List targets, check the data download and render.
+**Suggested code citation:** Capone, D. A. (2026). *Lake Tahoe response to the 2021 Caldor Fire* [analysis code]. GitHub. Include the commit used for your analysis.
 
-```shell
-python reproduce.py --list
+## Project summary
+
+How long does a wildfire affect a lake after the smoke clears? This study compares conditions during and after the Caldor Fire with Lake Tahoe's seasonal monitoring record. It follows light, nutrient deposition and tributary runoff, then tracks changes in phytoplankton and the persistence of *Leptolyngbya* as the lake mixes.
+
+## Data and repository layout
+
+![Lake monitoring, smoke and map records, tributary measurements, and ash collections and experiments feed the Dryad archive. Scripts for figures, supplements and tables read those data and write to output.](docs/data-layout.svg)
+
+The companion Dryad archive contains the measurements, processed time series, map layers and supplied artwork. For the matching archive, contact Dante using the email above. [inputs.csv](inputs.csv) lists the exact files used by each figure and table.
+
+## Repository files
+
+Each main figure has a folder. The numbered scripts follow the analysis from inputs to finished panels.
+
+| Figure | What the scripts do |
+|---|---|
+| [1. Study sites and smoke](scripts/figures/01_sites_and_smoke) | Map the sampling sites and fire perimeter, then add daily PM2.5 and the Sentinel-2B scene. |
+| [2. Light, deposition and runoff](scripts/figures/02_light_deposition_runoff) | Compare light penetration, heat flux, atmospheric nutrient deposition and tributary flow. |
+| [3. Nutrients and ash](scripts/figures/03_nutrients_and_ash) | Compare 2021 nutrients with historical observations, then plot ash chemistry and experimental primary production. |
+| [4. Phytoplankton](scripts/figures/04_phytoplankton) | Combine chlorophyll profiles with upper and lower water-column biovolume. Figure S6 uses abundance. |
+| [5. Recovery](scripts/figures/05_recovery) | Plot recovery times alongside mixing depth, stability and changes in *Leptolyngbya* inventories. |
+| [6. Seasonal accumulation](scripts/figures/06_seasonal_accumulation) | Calculate accumulation intervals, draw the seasonal calendar and add the supplied conceptual panels. Figure S14 uses the same intervals to examine mixing depth. |
+
+- [Supplemental figures](scripts/supplement) are named by figure number and subject. S6 and S14 use the main-figure folders linked above.
+- [Supplemental tables](scripts/tables) cover shoreline ash deposition, midlake nutrient deposition, top phytoplankton taxa by depth and recovery times. The recovery folder also refits the historical reference for 29 endpoints. Figure 5 reads the archived recovery synthesis.
+- [Shared R functions](scripts/shared) handle calculations and plot settings used across analyses.
+- [targets.csv](targets.csv) lists every figure and table ID, its entry script and its output. [verification.csv](verification.csv) records comparisons from the original Dryad rebuild.
+
+## Run the analyses
+
+Use R 4.5.1 and Python 3.10. Extract the data archive so that `dryad/datasets/` sits beside `reproduce.py`. From the repository root, run:
+
+```sh
+python -m pip install -r requirements.txt
+Rscript install.R
 python reproduce.py --check
 python reproduce.py fig02
-python reproduce.py s09 table_shoreline_idw
-python reproduce.py
 ```
 
-Use `python check_scripts.py` to parse all R and Python files without running the analyses. Use `--output PATH` on the rendering command for a different results directory. Each target constructs a fresh temporary working directory containing its declared inputs. Plots are PNGs. The runner saves a log per target, a primary output named after the target and additional numerical exports under `output/results/`. A failed input check or render returns a nonzero process status. A full run requires disk space for rendering as well as the extracted data and outputs.
+The last command writes `output/fig02.png` and `output/fig02.log`. Additional data tables go under `output/results/fig02/`.
 
-## Find an analysis
-
-[targets.csv](targets.csv) maps figures and tables to the executable recipes and original authoring sources. Run the recipe through the launcher to resolve inputs. [inputs.csv](inputs.csv) identifies the data files for each target, the project path expected by the analysis and the release checksum. Shared calculations live under `R/` and `analysis/`.
-
-| Target | Content |
+| To | Run |
 |---|---|
-| fig01–fig03 | Study sites and smoke exposure; radiative, deposition and runoff forcing; nutrient comparisons and ash experiments |
-| fig04–fig06 | Phytoplankton and chlorophyll; ecosystem recovery and inventories; seasonal accumulation calendar and supplied schematics |
-| s01–s06 | Annual smoke, mapped ash deposition, heat budget, nutrients, runoff and phytoplankton abundance |
-| s07–s12 | Monthly biovolume profiles, projected accumulation, community departure, SIMPER, phytoplankton responders and nitrogen inventories |
-| s13–s18 | Water-column physics, accumulation and mixing, environmental niche space, 2011–2012 context, 2020 nutrients and cyanobacterial biovolume |
-| table_shoreline_idw | Site measurements, lake polygon and observed MLTP mixed-layer depth to IDW elemental loads and mixed-layer equivalents |
-| table_midlake | Time-weighted midlake deposition from measured collection intervals for the 16-day and 69-day windows |
-| table_recovery | Tab-delimited recovery table recalculated from the dated endpoint observations |
-| table_taxa | Full-record taxon integration, top-20 ranking and seasonal community-distance summaries; Excel and Word exports |
-| recovery_refit | Refit of the historical reference and recovery metrics from native-resolution observations, with PM and community series rebuilt for this analysis |
+| List all figure and table IDs | `python reproduce.py --list` |
+| Build a supplement or table | `python reproduce.py s09 table_midlake` |
+| Build everything | `python reproduce.py` |
+| Use another data folder | `python reproduce.py fig02 --data /path/to/archive` |
+| Check R and Python syntax | `python check_scripts.py` |
 
-Figures 4/S6 and 6/S14 share their respective analysis code. Figure 6 includes the author's supplied conceptual panels. S7 recalculates monthly means from depth-specific taxon measurements. For S16 the optical input includes the visit-level accepted PAR estimates. Other processed inputs include conductivity-derived MLD and stability, seasonal visit tables and profile-based N budgets. The data README describes these starting points. The recovery table refits all 29 endpoint rows. Figure 5 also uses a separate saved synthesis with display classifications and persistence sensitivities. Table recipes use subjects because the working manuscript and saved tables use conflicting supplemental numbers.
+Use `--output PATH` to change the results folder or `--rscript PATH` to select R. On Linux, building the R packages from source requires GDAL, GEOS, PROJ, udunits2 and font-rendering development libraries. The figures request Times New Roman.
 
-Lake-Tools software used upstream for lake physics is credited in [the attribution notice](attribution/NOTICE.md). The upstream license accompanies the notice.
+## Acknowledgments
+
+The analyses draw on long-term lake monitoring by UC Davis TERC, USGS tributary records, NOAA smoke observations, air-quality monitoring, and the teams that collected and analyzed ash. The study map uses CAL FIRE, TRPA, USGS and Copernicus Sentinel-2B data.
+
+## References
+
+- Chandra et al. (2022). *Tahoe Wildfire Smoke Study Final Report*, Table 1. [Report](https://www.tahoesciencecouncil.org/_files/ugd/c115bf_0ea7a6ff5ca4456f8ffc7a45da1fc578.pdf#page=14)
+- Valbuena, S. *Lake-Tools*. Used for lake stability and mixing calculations. [Software attribution and license](attribution/NOTICE.md)

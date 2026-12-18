@@ -1,4 +1,4 @@
-"""Rebuild a manuscript target using only the declared files in the Dryad download."""
+"""Build Lake Tahoe figures and tables from the Caldor Fire data archive."""
 import argparse
 import csv
 import hashlib
@@ -33,13 +33,12 @@ def build(target, inputs, data, output, rscript, check_only):
     for item in required:
         p = data / item["file"]
         if not p.is_file() or digest(p) != item["sha256"]:
-            raise ValueError(f"Missing or incorrect input: {item['path']}")
+            raise ValueError(f"Missing or incorrect data file: {p}")
     if check_only:
         return
     with tempfile.TemporaryDirectory(prefix="caldor-") as temp:
         work = Path(temp)
-        for folder in ("recipes", "R", "analysis"):
-            shutil.copytree(ROOT / folder, work / folder, dirs_exist_ok=True)
+        shutil.copytree(ROOT / "scripts", work / "scripts")
         for item in required:
             p = Path(item["path"])
             (work/p).parent.mkdir(parents=True, exist_ok=True)
@@ -57,9 +56,6 @@ def build(target, inputs, data, output, rscript, check_only):
             env["R_LIBS"] = str(ROOT/"r-library") + os.pathsep + env.get("R_LIBS", "")
         with (output/(target_id+".log")).open("w", encoding="utf-8") as log:
             subprocess.run(command, cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-            if target_id == "fig06":
-                subprocess.run([sys.executable, "analysis/seasonal_opportunity/assemble_figure_6.py"],
-                               cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
         result = work / target["output"]
         if not result.is_file() or not result.stat().st_size:
             raise ValueError(f"Expected output missing: {target['output']}")
@@ -79,8 +75,8 @@ def build(target, inputs, data, output, rscript, check_only):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("targets", nargs="*")
-    parser.add_argument("--list", action="store_true")
+    parser.add_argument("targets", nargs="*", help="Figure or table IDs, such as fig02 or s09")
+    parser.add_argument("--list", action="store_true", help="List figure and table IDs with their scripts")
     parser.add_argument("--check", action="store_true", help="Verify required input checksums without rendering")
     parser.add_argument("--data", type=Path, default=ROOT/"dryad")
     parser.add_argument("--output", type=Path, default=ROOT/"output")
@@ -89,7 +85,7 @@ def main():
     targets = {r["id"]: r for r in records(ROOT/"targets.csv")}
     if args.list:
         for key, target in targets.items():
-            print(f"{key:22} {target['script']}")
+            print(f"{key:22} {target['subject']}  ({target['script']})")
         return
     requested = args.targets or list(targets)
     for key in requested:
