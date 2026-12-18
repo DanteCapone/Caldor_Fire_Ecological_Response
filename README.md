@@ -1,20 +1,18 @@
 # Lake Tahoe response to the 2021 Caldor Fire
 
-R and Python scripts for six main figures, 18 supplemental figures and four supplemental tables.
+R and Python scripts for main figures, supplemental figures and supplemental tables.
 
 **Code and data contact:** Dante A. Capone, UC Davis Tahoe Environmental Research Center. [Email](mailto:dalcapone@ucdavis.edu) · [ORCID](https://orcid.org/0009-0005-1232-359X)
 
-**Suggested code citation:** Capone, D. A. (2026). *Lake Tahoe response to the 2021 Caldor Fire* [analysis code]. GitHub. Include the commit used for your analysis.
-
 ## Project summary
 
-How long does a wildfire affect a lake after the smoke clears? This study compares conditions during and after the Caldor Fire with Lake Tahoe's seasonal monitoring record. It follows light, nutrient deposition and tributary runoff, then tracks changes in phytoplankton and the persistence of *Leptolyngbya* as the lake mixes.
+This study compares conditions during and after the Caldor Fire with Lake Tahoe's seasonal monitoring record. It follows light, nutrient deposition and watershed runoff, then tracks changes in phytoplankton, the persistence of the cyanobacterium *Leptolyngbya*, and the ecosystem recovery. 
 
 ## Data and repository layout
 
 ![Lake monitoring, smoke and map records, tributary measurements, and ash collections and experiments feed the Dryad archive. Scripts for figures, supplements and tables read those data and write to output.](docs/data-layout.svg)
 
-The companion Dryad archive contains the measurements, processed time series, map layers and supplied artwork. For the matching archive, contact Dante using the email above. [inputs.csv](inputs.csv) lists the exact files used by each figure and table.
+The companion Dryad archive contains the measurements, processed time series, map layers and other visuals. [inputs.csv](inputs.csv) lists the exact files used by each figure and table.
 
 ## Repository files
 
