@@ -15,9 +15,34 @@ figure_theme <- theme_bw(base_size = 9, base_family = "Times New Roman") +
 
 # Use the same monthly means (over reported taxon records at each depth)
 # as the source profiles. This retains the September 2021 surface sample.
-profile_data <- read_csv("figures/supplemental_final/numbered/fig_s7_data.csv", show_col_types = FALSE) |>
-  mutate(month_panel = factor(month_panel, levels=month.abb[c(4:12,1:3)])) |>
-  group_by(period, month_panel) |> mutate(segment=cumsum(!plotted)) |> ungroup()
+raw_profiles <- read_csv("data/lake_environmental_data/phytoplankton/LTP_2005-2025.csv",
+                         col_types = cols(.default = col_character())) |>
+  rename_with(~"unit_volume", starts_with("Unit_biovolume")) |>
+  transmute(date = coalesce(suppressWarnings(as.Date(Date, format="%Y-%m-%d")),
+                            as.Date(suppressWarnings(as.numeric(Date)), origin="1899-12-30")),
+            depth_m = as.numeric(`Depth_(m)`), abundance = as.numeric(`Abundance_(units/L)`),
+            volume = as.numeric(unit_volume)) |>
+  filter(!is.na(abundance), is.finite(depth_m), between(depth_m, 0, 105)) |>
+  mutate(year = year(date), month = month(date), start_year = year - as.integer(month < 4L)) |>
+  filter(start_year %in% c(2011L, 2021L)) |>
+  summarise(biovolume_mm3_L = mean(abundance * volume / 1e9, na.rm=TRUE),
+            .by=c(start_year,year,month,depth_m)) |>
+  mutate(period=paste(start_year,start_year+1L,sep="-"))
+profiles_2012 <- read_csv(source_path, show_col_types=FALSE) |>
+  filter(station_id == "LTP", taxon == "Leptolyngbya spp.", depth_num <= 105,
+         between(date,as.Date("2012-04-01"),as.Date("2013-03-31")), is.finite(biovolume)) |>
+  mutate(year=year(date),month=month(date),depth_m=depth_num) |>
+  summarise(biovolume_mm3_L=mean(biovolume)/1000,.by=c(year,month,depth_m)) |>
+  mutate(period="2012-2013")
+profile_data <- bind_rows(raw_profiles, profiles_2012) |>
+  mutate(month_panel=factor(month.abb[month],levels=month.abb[c(4:12,1:3)]),
+         plotted=is.finite(biovolume_mm3_L) & biovolume_mm3_L > 0) |>
+  arrange(period,month_panel,depth_m) |>
+  group_by(period,month_panel) |> mutate(segment=cumsum(!plotted)) |> ungroup()
+write_csv(select(profile_data,period,year,month,depth_m,biovolume_mm3_L,plotted),
+          file.path(final_dir,"fig_s7_monthly_means.csv"))
+
+
 positive_profiles <- filter(profile_data, plotted)
 profile_lines <- positive_profiles |> filter(n() > 1L, .by = c(period, month_panel, segment))
 s7 <- ggplot(positive_profiles, aes(biovolume_mm3_L, depth_m, colour = period,
