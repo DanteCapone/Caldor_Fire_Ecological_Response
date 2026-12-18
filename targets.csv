@@ -1,0 +1,30 @@
+id,script,output,source,subject
+fig01,recipes/fig01.R,figures_v2/figure_1_study_sites.png,scripts/main_figures/figure_1_study_sites.R,"Study sites, daily smoke exposure and the satellite scene"
+fig02,recipes/fig02.R,figures_v2/fig02_caldor_forcing.png,scripts/main_figures/figure_2_caldor_forcing.R,Caldor forcing
+fig03,recipes/fig03.R,figures/figure_3_nutrients/figure_3_v2.png,scripts/main_figures/figure_3.R,"Nutrient responses, ash composition and productivity"
+fig04,recipes/fig04.R,figures_v2/fig04_phytoplankton_response.png,scripts/main_figures/figure_4.R,Chlorophyll profiles and phytoplankton biovolume
+fig05,recipes/fig05.R,figures/figure_5_nmds_braycurtis/figure_5_final_v2.png,scripts/main_figures/figure_5_final_v2.R,Recovery across pathways and biological inventories
+fig06,recipes/fig06.R,figures_v2/figure_6_final.png,analysis/seasonal_opportunity/render_accumulation_figures.R,Seasonal accumulation and conceptual schematics
+s01,recipes/s01.R,figures/supplemental/supplemental_smoke_days_hms_pm25_annual.png,R/internal/supporting/physical/smoke_days_figure.R,Historical smoke exposure
+s02,recipes/s02.R,figures/supplemental_final/Figure_Sxx_spatial_deposition_grid.png,scripts/supporting_information/figure_sxx_deposition_grid.R,Measured and interpolated dry ash deposition
+s03,recipes/s03.R,figures/supplemental_final/Figure_Sx_heat_flux_components.png,scripts/supporting_information/08_heat_flux_components.R,Meteorology and surface heat flux
+s04,recipes/s04.R,figures/supplemental_final/numbered/fig_s4.png,R/internal/supporting/assembly/nutrient_timeseries.R,Deposition and surface-water nutrient time series
+s05,recipes/s05.R,figures/supplemental/supplemental_runoff_discharge_nutrients_2021_2022.png,R/internal/supporting/nutrients_runoff/runoff_event.R,Post-fire runoff and tributary nutrients
+s06,recipes/fig04.R,figures/figure_4_phytoplankton/figure_4_abundance_final.png,scripts/main_figures/figure_4.R,Chlorophyll profiles and phytoplankton abundance
+s07,recipes/s07.R,figures/supplemental_final/numbered/fig_s7.png,R/internal/supporting/phytoplankton/manuscript_biovolume.R,April–March Leptolyngbya biovolume profiles
+s08,recipes/s08.R,figures/supplemental_final/Figure_Sx_projected_leptolyngbya_accumulation.png,analysis/leptolyngbya_simple/06_maximum_rate_projection.R,Leptolyngbya accumulation rates and projection
+s09,recipes/s09.R,figures/supplemental_final/numbered/fig_s9.png,R/internal/supporting/phytoplankton/manuscript_biovolume.R,Community departure and Leptolyngbya biovolume
+s10,recipes/s10.R,figures/figure_5_nmds_braycurtis/archived/revised_analysis/figure_S6_simper_taxon_contributions.png,R/internal/supporting/community/simper_supplement.R,SIMPER taxon contributions
+s11,recipes/s11.R,figures/supplemental_final/Figure_Sx_wildfire_responders.png,scripts/supporting_information/07_wildfire_responders.R,Upper and lower water-column phytoplankton responders
+s12,recipes/s12.R,figures/supplemental_final/Figure_Sx_nitrogen_time_series.png,analysis/leptolyngbya_nitrogen_budget_2021/run_single_column_n_budget.R,Atmospheric deposition and lake-water nitrogen inventories
+s13,recipes/s13.R,figures/supplemental_final/numbered/fig_s13.png,R/internal/supporting/physical/numbered_stability_profiles.R,Stability and mixed-layer depth and temperature profiles
+s14,recipes/fig06.R,figures/supplemental_final/numbered/fig_s14.png,analysis/seasonal_opportunity/integrated_accumulation_figure.R,Net Leptolyngbya accumulation and mixed-layer depth
+s15,recipes/s15.R,figures/supplemental_final/numbered/fig_s15.png,analysis/seasonal_opportunity/presence_niche_space.R,Environmental conditions and Leptolyngbya detection
+s16,recipes/s16.R,figures/supplemental_final/numbered/fig_s16.png,R/internal/supporting/physical/numbered_environmental_context.R,Environmental context of the 2011–2012 event
+s17,recipes/s17.R,figures/supplemental/nutrients_2020_historical/supplemental_2020_nutrients_historical_comparison.png,R/internal/supporting/nutrients_runoff/nutrients_2020_comparison.R,August–October 2020 nutrient comparisons
+s18,recipes/s18.R,figures/supplemental_final/Figure_Sx_cyanobacteria_2019_2025.png,scripts/supporting_information/10_cyanobacteria_2019_2025.R,Cyanobacterial biovolume
+table_shoreline_idw,recipes/table_shoreline_idw.R,figures/supplemental_final/Table_S1_ash_deposition_IDW.tsv,R/internal/supporting/nutrients_runoff/ash_deposition_table.R,"Shoreline ash elemental deposition, 250 m IDW"
+table_midlake,recipes/table_midlake.py,midlake_mg_rates/Table_S2_table_S1_16_day.csv,analysis/manuscript_revision_20261116/export_midlake_mg_rates.py,Midlake bulk nutrient deposition
+table_taxa,recipes/table_taxa.py,tables/phytoplankton_top20_by_depth_zone.xlsx,scripts/supporting_information/11_top20_phytoplankton_table.py,Top-20 taxa and community maxima
+table_recovery,recipes/table_recovery.R,tables/pathway_resistance_recovery.tsv,R/internal/supporting/community/pathway_resistance_resilience.R,Pathway resistance and recovery
+recovery_refit,recipes/recovery_refit.R,results/recovery/pathway_resistance_resilience_summary.csv,R/internal/supporting/community/pathway_resistance_resilience.R,Reference envelopes and recovery estimates
